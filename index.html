@@ -1,0 +1,452 @@
+ <!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#090812">
+
+    <title>BILA TV | Entretenimento sem limites</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div class="logo">
+        <span class="logo-icon">▶</span>
+        BILA<span>TV</span>
+    </div>
+
+    <div class="search-container">
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Pesquisar vídeos..."
+        >
+        <button id="searchButton">⌕</button>
+    </div>
+
+    <div class="header-right">
+
+        <button class="admin-button" onclick="openAdmin()">
+            ⚙ Admin
+        </button>
+
+        <div class="profile-icon">B</div>
+
+    </div>
+
+</header>
+
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="sidebar-menu">
+
+        <button class="menu-item active" onclick="showSection('home')">
+            <span>⌂</span> Início
+        </button>
+
+        <button class="menu-item" onclick="showSection('explore')">
+            <span>◈</span> Explorar
+        </button>
+
+        <button class="menu-item" onclick="filterCategory('Música')">
+            <span>♫</span> Música
+        </button>
+
+        <button class="menu-item" onclick="filterCategory('Educação')">
+            <span>▣</span> Educação
+        </button>
+
+        <button class="menu-item" onclick="filterCategory('Entretenimento')">
+            <span>▶</span> Entretenimento
+        </button>
+
+        <button class="menu-item" onclick="filterCategory('Tecnologia')">
+            <span>⌘</span> Tecnologia
+        </button>
+
+        <div class="sidebar-divider"></div>
+
+        <p class="sidebar-label">A MINHA BIBLIOTECA</p>
+
+        <button class="menu-item" onclick="showLiked()">
+            <span>♡</span> Gostei
+        </button>
+
+        <button class="menu-item" onclick="showHistory()">
+            <span>◷</span> Histórico
+        </button>
+
+    </div>
+
+    <div class="sidebar-bottom">
+        <div class="mini-logo">▶ BILA TV</div>
+        <p>O teu mundo de entretenimento.</p>
+        <small>© 2026 BILA TV</small>
+    </div>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main-content">
+
+    <!-- HOME -->
+
+    <section id="homeSection">
+
+        <!-- HERO -->
+
+        <div class="hero">
+
+            <div class="hero-content">
+
+                <div class="hero-badge">
+                    <span></span>
+                    BEM-VINDO AO BILA TV
+                </div>
+
+                <h1>
+                    O teu mundo.<br>
+                    O teu <span>entretenimento.</span>
+                </h1>
+
+                <p>
+                    Descobre conteúdos incríveis, assiste aos teus
+                    vídeos favoritos e vive uma nova experiência.
+                </p>
+
+                <button class="hero-button" onclick="scrollToVideos()">
+                    Explorar vídeos <span>→</span>
+                </button>
+
+            </div>
+
+            <div class="hero-decoration">
+                <div class="play-circle">▶</div>
+                <div class="decoration-circle"></div>
+            </div>
+
+        </div>
+
+
+        <!-- CATEGORIES -->
+
+        <section class="category-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Explora categorias</h2>
+                    <p>Encontra conteúdos do teu interesse.</p>
+                </div>
+            </div>
+
+            <div class="category-list">
+
+                <button class="category-card active-category"
+                    onclick="showAllVideos()">
+                    <span>✦</span>
+                    Todos
+                </button>
+
+                <button class="category-card"
+                    onclick="filterCategory('Música')">
+                    <span>♫</span>
+                    Música
+                </button>
+
+                <button class="category-card"
+                    onclick="filterCategory('Entretenimento')">
+                    <span>▶</span>
+                    Entretenimento
+                </button>
+
+                <button class="category-card"
+                    onclick="filterCategory('Educação')">
+                    <span>▣</span>
+                    Educação
+                </button>
+
+                <button class="category-card"
+                    onclick="filterCategory('Tecnologia')">
+                    <span>⌘</span>
+                    Tecnologia
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURED VIDEOS -->
+
+        <section class="videos-section" id="videosSection">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Vídeos recentes</h2>
+                    <p>Os conteúdos mais recentes do BILA TV.</p>
+                </div>
+
+                <span class="video-counter" id="videoCount">
+                    0 vídeos
+                </span>
+
+            </div>
+
+            <div class="video-grid" id="videoGrid">
+
+                <!-- Vídeos serão apresentados pelo JavaScript -->
+
+            </div>
+
+            <div class="empty-state" id="emptyState">
+
+                <div class="empty-icon">▷</div>
+
+                <h3>Ainda não existem vídeos</h3>
+
+                <p>
+                    Estamos a preparar conteúdos incríveis
+                    para esta plataforma.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- POPULAR -->
+
+        <section class="videos-section popular-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Mais populares</h2>
+                    <p>Os vídeos em destaque.</p>
+                </div>
+
+                <span class="popular-badge">POPULAR</span>
+
+            </div>
+
+            <div class="video-grid" id="popularGrid">
+
+            </div>
+
+        </section>
+
+    </section>
+
+
+    <!-- EXPLORE -->
+
+    <section id="exploreSection" class="hidden-section">
+
+        <div class="page-heading">
+            <span>DESCOBRE NOVOS CONTEÚDOS</span>
+            <h1>Explorar</h1>
+            <p>Encontra os teus próximos vídeos favoritos.</p>
+        </div>
+
+        <div class="video-grid" id="exploreGrid"></div>
+
+    </section>
+
+</main>
+
+
+<!-- BOTTOM NAVIGATION MOBILE -->
+
+<nav class="mobile-nav">
+
+    <button class="mobile-nav-item active" onclick="showSection('home')">
+        <span>⌂</span>
+        Início
+    </button>
+
+    <button class="mobile-nav-item" onclick="showSection('explore')">
+        <span>◈</span>
+        Explorar
+    </button>
+
+    <button class="mobile-nav-item" onclick="openAdmin()">
+        <span>＋</span>
+        Publicar
+    </button>
+
+    <button class="mobile-nav-item" onclick="showLiked()">
+        <span>♡</span>
+        Gostei
+    </button>
+
+</nav>
+
+
+<!-- ADMIN LOGIN MODAL -->
+
+<div class="modal" id="adminModal">
+
+    <div class="modal-content">
+
+        <button class="close-modal" onclick="closeAdmin()">×</button>
+
+        <div class="modal-logo">▶ BILA TV</div>
+
+        <h2>Área administrativa</h2>
+
+        <p>Acesso reservado ao administrador.</p>
+
+        <form id="adminLoginForm">
+
+            <label>E-mail</label>
+
+            <input
+                type="email"
+                id="adminEmail"
+                placeholder="O teu e-mail"
+                required
+            >
+
+            <label>Palavra-passe</label>
+
+            <input
+                type="password"
+                id="adminPassword"
+                placeholder="A tua palavra-passe"
+                required
+            >
+
+            <button type="submit" class="primary-button">
+                Entrar no painel
+            </button>
+
+        </form>
+
+        <p class="security-note">
+            Área protegida do BILA TV.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ADMIN DASHBOARD -->
+
+<div class="modal" id="publishModal">
+
+    <div class="modal-content admin-dashboard">
+
+        <button class="close-modal" onclick="closePublish()">×</button>
+
+        <div class="modal-logo">▶ BILA TV ADMIN</div>
+
+        <h2>Publicar novo vídeo</h2>
+
+        <p>Partilha novos conteúdos na plataforma.</p>
+
+        <form id="publishForm">
+
+            <label>Título do vídeo</label>
+
+            <input
+                type="text"
+                id="videoTitle"
+                placeholder="Nome do vídeo"
+                required
+            >
+
+            <label>Descrição</label>
+
+            <textarea
+                id="videoDescription"
+                placeholder="Escreve uma descrição..."
+            ></textarea>
+
+            <label>Categoria</label>
+
+            <select id="videoCategory">
+
+                <option value="Música">Música</option>
+
+                <option value="Entretenimento">
+                    Entretenimento
+                </option>
+
+                <option value="Educação">
+                    Educação
+                </option>
+
+                <option value="Tecnologia">
+                    Tecnologia
+                </option>
+
+                <option value="Outros">Outros</option>
+
+            </select>
+
+            <label>Ficheiro de vídeo</label>
+
+            <input
+                type="file"
+                id="videoFile"
+                accept="video/*"
+                required
+            >
+
+            <button type="submit" class="primary-button">
+                Publicar vídeo
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- VIDEO PLAYER MODAL -->
+
+<div class="modal player-modal" id="playerModal">
+
+    <div class="player-content">
+
+        <button class="close-player" onclick="closePlayer()">×</button>
+
+        <video id="mainPlayer" controls playsinline></video>
+
+        <div class="player-details">
+
+            <h2 id="playerTitle"></h2>
+
+            <p id="playerDescription"></p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+</body>
+</html>
